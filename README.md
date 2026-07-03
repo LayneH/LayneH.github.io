@@ -1,31 +1,79 @@
-A Github Pages template for academic websites. This was forked (then detached) by [Stuart Geiger](https://github.com/staeiou) from the [Minimal Mistakes Jekyll Theme](https://mmistakes.github.io/minimal-mistakes/), which is © 2016 Michael Rose and released under the MIT License. See LICENSE.md.
+# LayneH.github.io
 
-I think I've got things running smoothly and fixed some major bugs, but feel free to file issues or make pull requests if you want to improve the generic template / theme.
+Personal academic website for **Lang Huang** — a small, hand-written Jekyll
+theme (no framework, no jQuery) built for GitHub Pages. Light/dark themes,
+media-rich publication cards, and a single YAML file as the source of truth
+for papers.
 
-### Note: if you are using this repo and now get a notification about a security vulnerability, delete the Gemfile.lock file. 
+## Everyday edits
 
-# Instructions
+**Add or edit a publication** — edit [`_data/publications.yml`](_data/publications.yml).
+Order in the file = display order (newest first). `selected: true` also shows a
+paper as a big card on the homepage. `"Lang Huang"` is auto-bolded in author
+lists. To attach a teaser, drop a file in [`images/pubs/`](images/pubs/) named
+after the entry's `id` and add a `media:` block:
 
-1. Register a GitHub account if you don't have one and confirm your e-mail (required!)
-1. Fork [this repository](https://github.com/academicpages/academicpages.github.io) by clicking the "fork" button in the top right. 
-1. Go to the repository's settings (rightmost item in the tabs that start with "Code", should be below "Unwatch"). Rename the repository "[your GitHub username].github.io", which will also be your website's URL.
-1. Set site-wide configuration and create content & metadata (see below -- also see [this set of diffs](http://archive.is/3TPas) showing what files were changed to set up [an example site](https://getorg-testacct.github.io) for a user with the username "getorg-testacct")
-1. Upload any files (like PDFs, .zip files, etc.) to the files/ directory. They will appear at https://[your GitHub username].github.io/files/example.pdf.  
-1. Check status by going to the repository settings, in the "GitHub pages" section
-1. (Optional) Use the Jupyter notebooks or python scripts in the `markdown_generator` folder to generate markdown files for publications and talks from a TSV file.
+```yaml
+- id: my-paper
+  selected: true
+  title: "My Great Paper"
+  authors: "Lang Huang, Coauthor Two"
+  venue: "NeurIPS"
+  year: 2027
+  tagline: "One sentence shown on the homepage card."
+  links: { paper: https://arxiv.org/abs/…, code: https://github.com/…, project: https://… }
+  media:                                   # omit this block for a gradient placeholder
+    type: image                            # image | video
+    src: /images/pubs/my-paper.jpg
+    # poster: /images/pubs/my-paper.jpg    # required when type: video
+    alt: "What the teaser shows"
+```
 
-See more info at https://academicpages.github.io/
+- **Images**: ~16:10, ~1200px wide, keep under ~200 KB.
+- **Videos**: H.264 MP4, muted (no audio track), a few seconds, under ~2.5 MB.
+  They lazy-load and autoplay only while in view (and never under reduced-motion
+  or Data Saver). Convert a GIF with:
+  `ffmpeg -i in.gif -movflags +faststart -pix_fmt yuv420p -vf "scale=1024:-2" -an out.mp4`
+- **No teaser?** Leave `media:` out — the card shows a tasteful venue/year gradient.
 
-## To run locally (not on GitHub Pages, to serve on your own computer)
+**Add news** — edit [`_data/news.yml`](_data/news.yml) (newest first; `text` is Markdown).
+The homepage shows the latest few and folds the rest into "Earlier news".
 
-1. Clone the repository and made updates as detailed above
-1. Make sure you have ruby-dev, bundler, and nodejs installed: `sudo apt install ruby-dev ruby-bundler nodejs`
-1. Run `bundle clean` to clean up the directory (no need to run `--force`)
-1. Run `bundle install` to install ruby dependencies. If you get errors, delete Gemfile.lock and try again.
-1. Run `bundle exec jekyll liveserve` to generate the HTML and serve it from `localhost:4000` the local server will automatically rebuild and refresh the pages on change.
+**Edit bio / sections** — [`_pages/about.md`](_pages/about.md) is the homepage.
+**CV** — [`_pages/cv.md`](_pages/cv.md). **Blog** — add a file to `_posts/`
+(set `math: true` in a post's front matter to load MathJax for that post only).
 
-# Changelog -- bugfixes and enhancements
+## Structure
 
-There is one logistical issue with a ready-to-fork template theme like academic pages that makes it a little tricky to get bug fixes and updates to the core theme. If you fork this repository, customize it, then pull again, you'll probably get merge conflicts. If you want to save your various .yml configuration files and markdown files, you can delete the repository and fork it again. Or you can manually patch. 
+```
+_data/            publications.yml, news.yml, navigation.yml  (content data)
+_layouts/         default, home, page, post
+_includes/        head, nav, hero, footer, icons + pub-* card/row/media
+_sass/            _tokens (design tokens + dark mode), _base, _nav, _home, _pubs, _page
+assets/           css/main.scss (entry), js/site.js
+images/pubs/      per-paper teasers (png/jpg/mp4)
+_pages/           about, publications, cv, year-archive, 404, sitemap, terms
+```
 
-To support this, all changes to the underlying code appear as a closed issue with the tag 'code change' -- get the list [here](https://github.com/academicpages/academicpages.github.io/issues?q=is%3Aclosed%20is%3Aissue%20label%3A%22code%20change%22%20). Each issue thread includes a comment linking to the single commit or a diff across multiple commits, so those with forked repositories can easily identify what they need to patch.
+Theming is driven by CSS custom properties in `_sass/_tokens.scss`; dark mode
+follows the OS preference and a manual toggle (persisted in `localStorage`).
+
+## Run locally
+
+GitHub Pages builds this automatically on push to `master`. To preview locally
+you need Ruby 3.x+ and Bundler:
+
+```sh
+bundle install
+bundle exec jekyll serve      # http://localhost:4000
+```
+
+`_config.yml` is not reloaded on `serve` — restart after editing it.
+
+## Credits
+
+Content © Lang Huang. Built with [Jekyll](https://jekyllrb.com/). The earlier
+version of this site was based on the MIT-licensed
+[academicpages](https://github.com/academicpages/academicpages.github.io) /
+[Minimal Mistakes](https://mmistakes.github.io/minimal-mistakes/) theme; see
+[LICENSE](LICENSE).
