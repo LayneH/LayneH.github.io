@@ -8,4 +8,4 @@ tags:
   - Efficient Self-Attention
 ---
 
-The blog is availale at [Zhihu](https://zhuanlan.zhihu.com/p/557738335) (in Chinese).
+The blog is available at [Zhihu](https://zhuanlan.zhihu.com/p/557738335) (in Chinese).

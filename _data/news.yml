@@ -1,0 +1,21 @@
+# News items, newest first. `date` is a short label; `text` is Markdown
+# (inline links, emphasis). The homepage shows the most recent few and folds
+# the rest into an "Earlier news" disclosure.
+- date: "2026/06"
+  text: "We released [SearchCast](https://sakanaai.github.io/SearchCast/), asking how good linear models can be for time-series forecasting."
+- date: "2026/06"
+  text: "We've released [Video-Mirai](https://y0uroy.github.io/Video-Mirai/), a real-time video generation model with foresight."
+- date: "2026/04"
+  text: "I will be serving as an Area Chair at NeurIPS 2026."
+- date: "2026/02"
+  text: "Our paper on autoregressive image generation ([Mirai](https://y0uroy.github.io/Mirai/)) is accepted at CVPR 2026."
+- date: "2025/11"
+  text: "I will be serving as an Area Chair at ICML 2026."
+- date: "2025/04"
+  text: "I've joined [NII](https://www.nii.ac.jp/) and [SOKENDAI](https://www.soken.ac.jp/en/) as an Assistant Professor & Principal Investigator."
+- date: "2025/03"
+  text: "Graduated from The University of Tokyo."
+- date: "2025/01"
+  text: "I spent an internship and then started as a part-time Research Scientist at [Sakana AI](https://sakana.ai)."
+- date: "2024/08"
+  text: "I gave an invited talk at [MIRU 2024](https://miru-committee.github.io/miru2024/en/)."

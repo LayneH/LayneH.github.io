@@ -1,0 +1,168 @@
+# =============================================================================
+# Publications — single source of truth for /publications/ and the homepage.
+#
+# Order in this file = display order (newest first). No sorting is applied.
+#
+# Fields:
+#   id        required. URL anchor (/publications/#<id>) AND media file stem
+#             (images/pubs/<id>.png | .jpg | .mp4). Keep it short + kebab-case.
+#   selected  true -> also shown as a big media card on the homepage.
+#   title     required.
+#   authors   required. "Lang Huang" is auto-bolded when rendered. Put markers
+#             (^, *) right after a name; they travel through untouched.
+#   author_note   optional footnote, e.g. "^ Corresponding author".
+#   venue     short form, e.g. "CVPR", "NeurIPS", "TPAMI", "arXiv preprint".
+#   year      integer.
+#   award     optional -> accent badge, e.g. "Oral", "Spotlight", "Best Paper".
+#   tagline   optional one-liner, shown on homepage cards only.
+#   links     any of: paper, code, project, model, slides, video, poster, bibtex.
+#             Only present keys render; the label is the capitalized key name.
+#   media     optional. Omit entirely -> a tasteful gradient placeholder.
+#     type: image  -> { src, alt }
+#     type: video  -> { src, poster, alt }   (poster required)
+#
+# To add a paper: copy a block to the top, fill it in, drop the teaser into
+# images/pubs/<id>.* and add the `media:` block. That's it.
+# =============================================================================
+
+- id: searchcast
+  selected: true
+  title: "How Good Can Linear Models Be for Time-Series Forecasting?"
+  authors: "Lang Huang, Jinglue Xu, Luke Darlow"
+  venue: "arXiv preprint"
+  year: 2026
+  tagline: "Search-tuned linear models rival deep forecasters at a fraction of the cost."
+  links:
+    paper: https://arxiv.org/abs/2606.27282
+    code: https://github.com/SakanaAI/SearchCast
+    project: https://sakanaai.github.io/SearchCast/
+
+- id: video-mirai
+  selected: true
+  title: "Video-Mirai: Autoregressive Video Diffusion Models Need Foresight"
+  authors: "Yonghao Yu, Lang Huang^, Runyi Li, Zerun Wang, Toshihiko Yamasaki"
+  author_note: "^ Corresponding author"
+  venue: "arXiv preprint"
+  year: 2026
+  tagline: "Real-time autoregressive video generation that plans ahead with foresight."
+  links:
+    paper: https://arxiv.org/abs/2606.03971
+    code: https://github.com/y0urOy/Video-Mirai
+    project: https://y0uroy.github.io/Video-Mirai/
+    model: https://huggingface.co/y0urOy/Video-Mirai
+
+- id: mirai
+  selected: true
+  title: "Mirai: Autoregressive Visual Generation Needs Foresight"
+  authors: "Yonghao Yu, Lang Huang^, Zerun Wang, Runyi Li, Toshihiko Yamasaki"
+  author_note: "^ Corresponding author"
+  venue: "CVPR"
+  year: 2026
+  tagline: "Foresight tokens accelerate and improve autoregressive image generation."
+  links:
+    paper: https://arxiv.org/abs/2601.14671
+    code: https://github.com/y0urOy/Mirai-Code
+    project: https://y0uroy.github.io/Mirai/
+
+- id: greenmim
+  selected: true
+  title: "Green Hierarchical Vision Transformer for Masked Image Modeling"
+  authors: "Lang Huang, Shan You, Mingkai Zheng, Fei Wang, Chen Qian, Toshihiko Yamasaki"
+  venue: "NeurIPS"
+  year: 2022
+  tagline: "Masked image modeling on hierarchical ViTs, 2.7x faster with 70% less memory."
+  links:
+    paper: https://arxiv.org/abs/2205.13515
+    code: https://github.com/LayneH/GreenMIM
+
+- id: simmatch
+  selected: true
+  title: "SimMatch: Semi-supervised Learning with Similarity Matching"
+  authors: "Mingkai Zheng, Shan You, Lang Huang, Fei Wang, Chen Qian, Chang Xu"
+  venue: "CVPR"
+  year: 2022
+  tagline: "Semi-supervised learning that couples semantic and instance similarity."
+  links:
+    paper: https://arxiv.org/abs/2203.06915
+    code: https://github.com/KyleZheng1997/simmatch
+
+- id: lewel
+  selected: true
+  title: "Learning Where to Learn in Cross-View Self-Supervised Learning"
+  authors: "Lang Huang, Shan You, Mingkai Zheng, Fei Wang, Chen Qian, Toshihiko Yamasaki"
+  venue: "CVPR"
+  year: 2022
+  tagline: "Adaptively aligned embeddings that boost both image- and dense-level SSL."
+  links:
+    paper: https://arxiv.org/abs/2203.14898
+    code: https://github.com/LayneH/LEWEL
+
+- id: lightvit
+  selected: false
+  title: "LightViT: Towards Light-Weight Convolution-Free Vision Transformers"
+  authors: "Tao Huang, Lang Huang, Shan You, Fei Wang, Chen Qian, Chang Xu"
+  venue: "arXiv preprint"
+  year: 2022
+  links:
+    paper: https://arxiv.org/abs/2207.05557
+    code: https://github.com/hunto/LightViT
+
+- id: hrformer
+  selected: false
+  title: "HRFormer: High-Resolution Vision Transformer for Dense Prediction"
+  authors: "Yuhui Yuan, Rao Fu, Lang Huang, Weihong Lin, Chao Zhang, Xilin Chen, Jingdong Wang"
+  venue: "NeurIPS"
+  year: 2021
+  links:
+    paper: https://arxiv.org/abs/2110.09408
+    code: https://github.com/HRNet/HRFormer
+
+- id: sat-tpami
+  selected: false
+  title: "Self-Adaptive Training: Bridging Supervised and Self-Supervised Learning"
+  authors: "Lang Huang, Chao Zhang, Hongyang Zhang"
+  venue: "TPAMI"
+  year: 2022
+  links:
+    paper: https://arxiv.org/abs/2101.08732
+    code: https://github.com/LayneH/self-adaptive-training
+
+- id: sat
+  selected: false
+  title: "Self-Adaptive Training: beyond Empirical Risk Minimization"
+  authors: "Lang Huang, Chao Zhang, Hongyang Zhang"
+  venue: "NeurIPS"
+  year: 2020
+  links:
+    paper: https://arxiv.org/abs/2002.10319
+    code: https://github.com/LayneH/self-adaptive-training
+
+- id: p2net
+  selected: false
+  title: "Beyond Human Parts: Dual Part-Aligned Representations for Person Re-Identification"
+  authors: "Jianyuan Guo, Yuhui Yuan, Lang Huang, Chao Zhang, Jin-Ge Yao, Kai Han"
+  venue: "ICCV"
+  year: 2019
+  links:
+    paper: https://arxiv.org/abs/1910.10111
+    code: https://github.com/ggjy/P2Net.pytorch
+
+- id: isa
+  selected: false
+  title: "Interlaced Sparse Self-Attention for Semantic Segmentation"
+  authors: "Lang Huang, Yuhui Yuan, Jianyuan Guo, Chao Zhang, Xilin Chen, Jingdong Wang"
+  venue: "arXiv preprint"
+  year: 2019
+  links:
+    paper: https://arxiv.org/abs/1907.12273
+    code: https://github.com/openseg-group/openseg.pytorch
+
+- id: ocnet
+  selected: false
+  title: "OCNet: Object Context for Semantic Segmentation"
+  authors: "Yuhui Yuan, Lang Huang, Jianyuan Guo, Chao Zhang, Xilin Chen, Jingdong Wang"
+  venue: "IJCV"
+  year: 2021
+  links:
+    paper: https://arxiv.org/abs/1809.00916
+    code: https://github.com/openseg-group/openseg.pytorch

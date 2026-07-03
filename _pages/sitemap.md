@@ -1,37 +1,23 @@
 ---
-layout: archive
 title: "Sitemap"
 permalink: /sitemap/
-author_profile: true
+description: "All pages and posts on this site."
 ---
 
-{% include base_path %}
+A list of the pages and posts on this site. Robots may prefer the [XML sitemap]({{ '/sitemap.xml' | relative_url }}).
 
-A list of all the posts and pages found on the site. For you robots out there is an [XML version]({{ base_path }}/sitemap.xml) available for digesting as well.
+## Pages
+<ul>
+{%- for p in site.pages -%}
+  {%- if p.title and p.sitemap != false and p.url != '/404.html' -%}
+  <li><a href="{{ p.url | relative_url }}">{{ p.title }}</a></li>
+  {%- endif -%}
+{%- endfor -%}
+</ul>
 
-<h2>Pages</h2>
-{% for post in site.pages %}
-  {% include archive-single.html %}
-{% endfor %}
-
-<h2>Posts</h2>
-{% for post in site.posts %}
-  {% include archive-single.html %}
-{% endfor %}
-
-{% capture written_label %}'None'{% endcapture %}
-
-{% for collection in site.collections %}
-{% unless collection.output == false or collection.label == "posts" %}
-  {% capture label %}{{ collection.label }}{% endcapture %}
-  {% if label != written_label %}
-  <h2>{{ label }}</h2>
-  {% capture written_label %}{{ label }}{% endcapture %}
-  {% endif %}
-{% endunless %}
-{% for post in collection.docs %}
-  {% unless collection.output == false or collection.label == "posts" %}
-  {% include archive-single.html %}
-  {% endunless %}
-{% endfor %}
-{% endfor %}
+## Posts
+<ul>
+{%- for post in site.posts -%}
+  <li><a href="{{ post.url | relative_url }}">{{ post.title }}</a></li>
+{%- endfor -%}
+</ul>

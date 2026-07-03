@@ -1,0 +1,15 @@
+---
+layout: default
+---
+{%- assign bodyclass = page.body_class | default: 'prose' -%}
+<div class="container">
+  {%- unless page.no_head %}
+  <header class="page-head">
+    <h1 class="page-head__title">{{ page.title }}</h1>
+    {%- if page.lead %}<p class="page-head__lead">{{ page.lead }}</p>{% endif %}
+  </header>
+  {% endunless -%}
+  <div class="{{ bodyclass }}">
+    {{ content }}
+  </div>
+</div>

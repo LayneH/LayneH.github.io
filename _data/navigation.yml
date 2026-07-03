@@ -1,15 +1,8 @@
-# main links links
+# Primary nav (rendered in _includes/nav.html)
 main:
   - title: "Publications"
     url: /publications/
-
   - title: "CV"
     url: /cv/
-
-  # - title: "Portfolio"
-  #   url: /portfolio/
-        
-  - title: "Blog Posts"
+  - title: "Blog"
     url: /year-archive/
-
-    

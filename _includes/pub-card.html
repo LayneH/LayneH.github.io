@@ -1,0 +1,17 @@
+{%- assign pub = include.pub -%}
+{%- assign titlelink = pub.links.project | default: pub.links.paper -%}
+<article class="pub-card reveal">
+  {% include pub-media.html pub=pub variant="card" palette=include.palette %}
+  <div class="pub-card__body">
+    <div class="pub-card__meta">
+      <span class="pub-card__venue">{{ pub.venue }} {{ pub.year }}</span>
+      {%- if pub.award %}<span class="badge">{{ pub.award }}</span>{% endif -%}
+    </div>
+    <h3 class="pub-card__title">
+      {%- if titlelink -%}<a href="{{ titlelink }}" target="_blank" rel="noopener">{{ pub.title }}</a>{%- else -%}{{ pub.title }}{%- endif -%}
+    </h3>
+    <p class="pub-card__authors">{{ pub.authors | escape | replace: 'Lang Huang', '<strong class="self">Lang Huang</strong>' }}</p>
+    {%- if pub.tagline %}<p class="pub-card__tagline">{{ pub.tagline }}</p>{% endif -%}
+    <div class="pub-card__links">{% include pub-links.html pub=pub %}</div>
+  </div>
+</article>
