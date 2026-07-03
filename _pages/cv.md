@@ -25,6 +25,10 @@ Education
 
 Industry experience
 ======
+* Novermber 2025 - June 2026: Research Scientist (Part-time)
+  * Sakana AI, Tokyo
+  * Research topic: Time-series forecasting
+
 * January 2025 - March 2025: Research Scientist Intern
   * Sakana AI, Tokyo
   * Research topic: Implicit neural representation
@@ -45,5 +49,6 @@ Publications
   
 Service
 ======
-* Reviewer CVPR2022-2024, ICML2025, ICLR2024-2025, NeurIPS2023-2025, ICCV2023, ECCV2022-2024, AAAI2022-2023.
+* Area Chair for NeurIPS 2026, ICML 2026
+* Reviewer for CVPR 2022-2025, ECCV 2022-2026 ICLR 2024-2026, ICML 2025, NeurIPS 2023-2025, ICCV 2023, AAAI 2022-2023.
 * Reviewer for T-PAMI, DMLR, CVIU, 
