@@ -1,0 +1,46 @@
+{%- comment -%}
+One publication entry (homepage "Selected work" and /publications/).
+  include.pub       a _data/publications.yml entry
+  include.tagline   true -> homepage mode: print the one-line result summary
+                    and apply the entry's optional `home:` overrides
+{%- endcomment -%}
+{%- assign pub = include.pub -%}
+{%- assign href = pub.links.project | default: pub.links.paper -%}
+{%- assign m = pub.media -%}
+{%- assign venue = pub.venue | append: ' ' | append: pub.year -%}
+{%- assign extra = nil -%}
+{%- if include.tagline and pub.home -%}
+  {%- assign m = pub.home.media | default: pub.media -%}
+  {%- assign venue = pub.home.venue | default: venue -%}
+  {%- assign extra = pub.home.links -%}
+{%- endif -%}
+{%- assign alt = m.alt | default: pub.title -%}
+<article class="pub" id="{{ pub.id }}">
+  <a class="pub__media" href="{{ href }}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+    {%- if m.type == 'video' %}
+    <video data-src="{{ m.src | relative_url }}" poster="{{ m.poster | relative_url }}" muted loop playsinline preload="none" width="960" height="600"></video>
+    <span class="pub__badge"><svg aria-hidden="true"><use href="#i-play"/></svg></span>
+    {%- elsif m.src %}
+    <img src="{{ m.src | relative_url }}" alt="{{ alt | escape }}" width="960" height="600" loading="lazy" decoding="async">
+    {%- else %}
+    <span class="pub__placeholder"><span>{{ pub.venue }}</span><span>{{ pub.year }}</span></span>
+    {%- endif %}
+  </a>
+  <div class="pub__text">
+    <p class="pub__venue">{% if include.idx %}<span class="pub__idx">{{ include.idx | prepend: '0' | slice: -2, 2 }}</span>{% endif %}{{ venue }}{% if pub.award %} <span class="pub__award">{{ pub.award }}</span>{% endif %}</p>
+    <h3 class="pub__title">{% if href %}<a href="{{ href }}" target="_blank" rel="noopener">{{ pub.title }}</a>{% else %}{{ pub.title }}{% endif %}</h3>
+    <p class="pub__authors">{{ pub.authors | escape | replace: site.author.name, '<strong>Lang Huang</strong>' }}</p>
+    {%- if include.tagline and pub.tagline %}
+    <p class="pub__tagline">{{ pub.tagline | markdownify | remove: '<p>' | remove: '</p>' | strip }}</p>
+    {%- endif %}
+    <p class="pub__links">
+      {%- if pub.links.paper %}<a href="{{ pub.links.paper }}" target="_blank" rel="noopener">Paper</a>{% endif -%}
+      {%- for x in extra %}<a href="{{ x.url }}" target="_blank" rel="noopener">{{ x.label }}</a>{% endfor -%}
+      {%- if pub.links.code %}<a href="{{ pub.links.code }}" target="_blank" rel="noopener">Code</a>{% endif -%}
+      {%- if pub.links.project %}<a href="{{ pub.links.project }}" target="_blank" rel="noopener">Project</a>{% endif -%}
+      {%- if pub.links.model %}<a href="{{ pub.links.model }}" target="_blank" rel="noopener">Model</a>{% endif -%}
+      {%- if pub.links.slides %}<a href="{{ pub.links.slides }}" target="_blank" rel="noopener">Slides</a>{% endif -%}
+      {%- if pub.links.video %}<a href="{{ pub.links.video }}" target="_blank" rel="noopener">Video</a>{% endif -%}
+    </p>
+  </div>
+</article>

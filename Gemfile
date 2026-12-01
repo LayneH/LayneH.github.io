@@ -1,8 +1,7 @@
 source "https://rubygems.org"
 
-# Pin Jekyll to the version GitHub Pages runs. This also forces
-# jekyll-sass-converter 1.x (legacy Ruby Sass), so the local build behaves
-# like production — including its stricter handling of CSS min()/max().
+# Pin Jekyll to the version GitHub Pages runs, so the local build behaves like
+# production. (The site ships one plain CSS file; no Sass step is involved.)
 gem "jekyll", "3.10.0"
 
 # webrick is no longer bundled with Ruby 3+, but `jekyll serve` needs it.

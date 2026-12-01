@@ -1,0 +1,46 @@
+---
+title: "Join us"
+permalink: /join/
+layout: page
+raw: true
+description: "Funded Ph.D., postdoc, intern, and research assistant positions in Lang Huang's group at the National Institute of Informatics (NII) and SOKENDAI, Tokyo."
+redirect_from:
+  - /positions/
+  - /openings/
+---
+{%- assign email = site.author.email | replace: '[at]', '@' | replace: '[dot]', '.' -%}
+<header class="page-head">
+  <p class="eyebrow"><span class="recruit__dot" aria-hidden="true"></span>Recruiting</p>
+  <h1>Join us</h1>
+  <p class="page-head__lead">My group at the National Institute of Informatics (NII) in Tokyo builds models that improve themselves. I offer <strong>funded</strong> positions for Ph.D. students, postdocs, interns, and research assistants.</p>
+  <div class="page-head__actions">
+    <a class="button" href="mailto:{{ email }}?subject=Joining%20your%20group"><svg aria-hidden="true"><use href="#i-mail"/></svg>Email me</a>
+  </div>
+</header>
+
+<section class="section row">
+  <div class="section__label"><h2>Positions</h2></div>
+  <div>{% include positions.html %}</div>
+</section>
+
+<section class="section row">
+  <div class="section__label"><h2>What we work on</h2></div>
+  <div>
+    <p class="lede">Toward self-improving models — efficient to build, train, and adapt.</p>
+    {% include themes.html %}
+    <p class="join-more"><a class="section__more" href="{{ '/#selected' | relative_url }}">See recent work<svg aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+  </div>
+</section>
+
+<section class="section row">
+  <div class="section__label"><h2>How to apply</h2></div>
+  <div>
+    <p class="join-apply">Email me with:</p>
+    <ol class="apply-list">
+      <li>your CV,</li>
+      <li>a brief research background,</li>
+      <li>the topics you would like to pursue, and the position you are interested in.</li>
+    </ol>
+    <p class="join-apply__cta"><a class="button" href="mailto:{{ email }}?subject=Joining%20your%20group"><svg aria-hidden="true"><use href="#i-mail"/></svg>Email me</a></p>
+  </div>
+</section>

@@ -1,0 +1,78 @@
+---
+permalink: /
+title: "Lang Huang"
+layout: default
+loop: true
+redirect_from:
+  - /about/
+  - /about.html
+---
+{%- assign email = site.author.email | replace: '[at]', '@' | replace: '[dot]', '.' -%}
+
+<section class="intro row" aria-label="About">
+  <div class="intro__bg" aria-hidden="true"><canvas id="loop"></canvas></div>
+  <img class="intro__photo" src="{{ site.author.avatar | relative_url }}" width="600" height="800"
+       alt="Portrait of Lang Huang" fetchpriority="high" decoding="async">
+
+  <header class="intro__head">
+    <h1 class="intro__name">Lang Huang</h1>
+    <p class="intro__role">
+      <strong>Assistant Professor &amp; PI</strong> ·
+      <a href="https://www.nii.ac.jp/en/" target="_blank" rel="noopener">National Institute of Informatics</a>
+      &amp; <a href="https://www.soken.ac.jp/en/" target="_blank" rel="noopener">SOKENDAI</a>, Tokyo
+    </p>
+  </header>
+
+  <div class="intro__body">
+    <div class="intro__bio">
+      <p>My group at NII builds models that improve themselves — designing <strong>efficient architectures</strong>, uncovering <strong>supervision hidden in unlabeled data</strong>, and adapting networks directly in <strong>weight space</strong>.</p>
+      <p>I received my Ph.D. from The University of Tokyo in 2025 and my M.S. from Peking University. Previously, I spent wonderful time at <a href="https://sakana.ai" target="_blank" rel="noopener">Sakana AI</a>, Adobe, and SenseTime.</p>
+    </div>
+    <p class="service"><span class="service__k">AC/AE/SPC</span>NeurIPS · ICML · ICLR · AAAI · IEEE CIL</p>
+    <p class="recruit"><span class="recruit__dot" aria-hidden="true"></span><strong>Recruiting</strong> funded Ph.D. students, postdocs, and interns. <a href="{{ '/join/' | relative_url }}">Open positions&nbsp;→</a></p>
+    {% include profile-links.html %}
+  </div>
+</section>
+
+<section class="section row" id="research">
+  <div class="section__label"><h2>Research</h2></div>
+  <div>
+    <p class="lede">Toward self-improving models — efficient to build, train, and adapt.</p>
+    {% include themes.html %}
+  </div>
+</section>
+
+<section class="section row" id="news">
+  <div class="section__label"><h2>News</h2></div>
+  <div>
+    {% include news.html show=4 %}
+  </div>
+</section>
+
+{%- assign selected = site.data.publications | where: 'selected', true | sort: 'rank' %}
+<section class="section row" id="selected">
+  <div class="section__label">
+    <h2>Selected work</h2>
+    <p class="section__count" aria-hidden="true"><span data-current>01</span> / {{ selected.size | prepend: '0' | slice: -2, 2 }}</p>
+    <a class="section__more" href="{{ '/publications/' | relative_url }}">All publications<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+  </div>
+  <div class="pubs pubs--featured">
+    {%- for pub in selected %}
+    {% include pub.html pub=pub tagline=true idx=forloop.index %}
+    {%- endfor %}
+  </div>
+</section>
+
+<section class="section row" id="join">
+  <div class="section__label"><h2>Join us</h2></div>
+  <div class="join-banner">
+    <div>
+      <p class="join-banner__title">Funded positions for Ph.D. students, postdocs, and interns.</p>
+      <p class="join-banner__text">Through the SOKENDAI / NII Ph.D. program, JSPS and DAAD fellowships, and the NII International Internship Program.</p>
+    </div>
+    <div class="join-banner__actions">
+      <a class="button" href="{{ '/join/' | relative_url }}">Open positions<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <a class="button button--ghost" href="mailto:{{ email }}?subject=Joining%20your%20group"><svg aria-hidden="true"><use href="#i-mail"/></svg>Email me</a>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,21 @@
+{%- comment -%}
+News list. Shows the newest `include.show` items (default 5); the rest fold
+into a native <details>. Dates in _data/news.yml are "YYYY/MM".
+{%- endcomment -%}
+{%- assign show = include.show | default: 5 -%}
+{%- assign items = site.data.news -%}
+<ul class="news">
+  {%- for item in items limit: show %}
+  <li><time datetime="{{ item.date | replace: '/', '-' }}">{{ item.date | replace: '/', '-' | append: '-01' | date: '%b %Y' }}</time><span>{{ item.text | markdownify | remove: '<p>' | remove: '</p>' | strip }}</span></li>
+  {%- endfor %}
+</ul>
+{%- if items.size > show %}
+<details class="news-more">
+  <summary>Show all news ({{ items.size }})</summary>
+  <ul class="news">
+    {%- for item in items offset: show %}
+    <li><time datetime="{{ item.date | replace: '/', '-' }}">{{ item.date | replace: '/', '-' | append: '-01' | date: '%b %Y' }}</time><span>{{ item.text | markdownify | remove: '<p>' | remove: '</p>' | strip }}</span></li>
+    {%- endfor %}
+  </ul>
+</details>
+{%- endif %}

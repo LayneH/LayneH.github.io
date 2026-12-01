@@ -1,0 +1,10 @@
+# Open positions, listed under "Join us" on the homepage.
+# `route` is Markdown (inline links allowed).
+- role: "Ph.D. Students"
+  route: "Through the [Informatics Program at SOKENDAI / NII](https://www.nii.ac.jp/graduate/en/)."
+- role: "Postdocs"
+  route: "Funded by [JSPS](https://www.jsps.go.jp/english/e-fellow/e-ippan/index.html) (open to all) and [DAAD IFI](https://www.nii.ac.jp/en/glo-daad/) (students at German universities)."
+- role: "Interns"
+  route: "Via the [NII International Internship Program](https://www.nii.ac.jp/en/about/international/mouresearch/internship2025-2/index.html) with 100+ partner universities."
+- role: "Research Assistants"
+  route: "For students at universities in Japan, based at NII."

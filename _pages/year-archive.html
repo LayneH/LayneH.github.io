@@ -1,25 +1,33 @@
 ---
-layout: page
 title: "Blog"
 permalink: /year-archive/
-body_class: "blog-page"
+layout: page
+raw: true
 description: "Notes and writing by Lang Huang."
 redirect_from:
   - /wordpress/blog-posts/
 ---
-{% if site.posts.size == 0 %}
-<p class="pub-note">No posts yet — check back soon.</p>
-{% else %}
-<ul class="post-list">
-{%- for post in site.posts -%}
-  <li class="post-list__item">
-    <div class="post-list__date">{{ post.date | date: "%b %Y" }}</div>
-    <div>
-      <h2 class="post-list__title"><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h2>
-      {%- assign summary = post.excerpt | strip_html | strip | truncate: 160 -%}
-      {%- if summary != "" %}<p class="post-list__excerpt">{{ summary }}</p>{% endif -%}
-    </div>
-  </li>
-{%- endfor -%}
-</ul>
-{% endif %}
+<header class="page-head">
+  <h1>Blog</h1>
+</header>
+<section class="section row">
+  <div class="section__label"><h2>Posts</h2></div>
+  <div>
+    {%- if site.posts.size == 0 %}
+    <p class="page-head__lead">No posts yet.</p>
+    {%- else %}
+    <ul class="post-list">
+      {%- for post in site.posts %}
+      <li>
+        <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %Y" }}</time>
+        <div>
+          <h2><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h2>
+          {%- assign summary = post.excerpt | strip_html | strip | truncate: 160 %}
+          {%- if summary != "" %}<p>{{ summary }}</p>{% endif %}
+        </div>
+      </li>
+      {%- endfor %}
+    </ul>
+    {%- endif %}
+  </div>
+</section>

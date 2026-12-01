@@ -1,0 +1,25 @@
+---
+title: "Publications"
+permalink: /publications/
+layout: page
+raw: true
+description: "Publications by Lang Huang on efficient foundation models, data-efficient learning, and adaptation."
+redirect_from:
+  - /publications.html
+---
+<header class="page-head">
+  <h1>Publications</h1>
+  <p class="page-head__lead">^ corresponding author. The complete list is on <a href="{{ site.author.googlescholar }}" target="_blank" rel="noopener">Google Scholar</a>.</p>
+</header>
+
+{%- assign groups = site.data.publications | group_by: 'year' | sort: 'name' | reverse %}
+{%- for g in groups %}
+<section class="section row year" aria-label="{{ g.name }}">
+  <div class="section__label"><h2>{{ g.name }}</h2></div>
+  <div class="pubs">
+    {%- for pub in g.items %}
+    {% include pub.html pub=pub tagline=false %}
+    {%- endfor %}
+  </div>
+</section>
+{%- endfor %}

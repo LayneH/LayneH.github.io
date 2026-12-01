@@ -1,0 +1,9 @@
+<ol class="themes">
+  {%- for t in site.data.research %}
+  <li class="theme">
+    <span class="theme__num">{{ forloop.index | prepend: '0' | slice: -2, 2 }}</span>
+    <h3 class="theme__title">{{ t.title }}</h3>
+    <p class="theme__desc">{{ t.desc }}</p>
+  </li>
+  {%- endfor %}
+</ol>

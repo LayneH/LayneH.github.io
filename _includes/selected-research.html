@@ -1,6 +1,0 @@
-{%- assign selected = site.data.publications | where: 'selected', true -%}
-<div class="pub-grid">
-  {%- for pub in selected -%}
-    {% include pub-card.html pub=pub palette=forloop.index0 %}
-  {%- endfor -%}
-</div>

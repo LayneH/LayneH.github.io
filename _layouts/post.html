@@ -1,27 +1,25 @@
 ---
 layout: default
 ---
-<div class="container">
-  <article class="post">
-    <header class="page-head">
-      <h1 class="page-head__title">{{ page.title }}</h1>
-      <p class="post__meta">
-        {{ page.date | date: "%B %-d, %Y" }}
-        {%- if page.tags and page.tags != empty %} · {{ page.tags | join: ", " }}{% endif -%}
-      </p>
-    </header>
-    <div class="prose">
-      {{ content }}
+<article>
+  <header class="page-head">
+    <h1>{{ page.title }}</h1>
+    <p class="post-meta">
+      <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %-d, %Y" }}</time>
+      {%- if page.tags and page.tags != empty %} · {{ page.tags | join: ", " }}{% endif %}
+    </p>
+  </header>
+  <div class="section row">
+    <div></div>
+    <div>
+      <div class="prose">
+        {{ content }}
+      </div>
+      <a class="back-link" href="{{ '/year-archive/' | relative_url }}"><svg aria-hidden="true"><use href="#i-arrow"/></svg>All posts</a>
     </div>
-    <a class="post__back" href="{{ '/year-archive/' | relative_url }}">
-      <svg aria-hidden="true" style="width:1em;height:1em;transform:rotate(180deg)"><use href="#i-arrow"/></svg>
-      All posts
-    </a>
-  </article>
-</div>
+  </div>
+</article>
 {%- if page.math %}
-<script>
-  window.MathJax = { tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] } };
-</script>
-<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" async></script>
+<script>window.MathJax = { tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] } };</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js" async></script>
 {%- endif %}

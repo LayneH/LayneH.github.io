@@ -1,8 +1,0 @@
-{%- assign L = include.pub.links -%}
-<div class="pub-links">
-  {%- if L.paper %}<a class="pill" href="{{ L.paper }}" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-paper"/></svg>Paper</a>{% endif -%}
-  {%- if L.code %}<a class="pill" href="{{ L.code }}" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-code"/></svg>Code</a>{% endif -%}
-  {%- if L.project %}<a class="pill" href="{{ L.project }}" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-link"/></svg>Project</a>{% endif -%}
-  {%- if L.model %}<a class="pill" href="{{ L.model }}" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-model"/></svg>Model</a>{% endif -%}
-  {%- if L.slides %}<a class="pill" href="{{ L.slides }}" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-paper"/></svg>Slides</a>{% endif -%}
-</div>

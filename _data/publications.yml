@@ -6,7 +6,8 @@
 # Fields:
 #   id        required. URL anchor (/publications/#<id>) AND media file stem
 #             (images/pubs/<id>.png | .jpg | .mp4). Keep it short + kebab-case.
-#   selected  true -> also shown as a big media card on the homepage.
+#   selected  true -> also listed under "Selected work" on the homepage.
+#   rank      homepage order among selected entries (1 = first).
 #   title     required.
 #   authors   required. "Lang Huang" is auto-bolded when rendered. Put markers
 #             (^, *) right after a name; they travel through untouched.
@@ -14,10 +15,17 @@
 #   venue     short form, e.g. "CVPR", "NeurIPS", "TPAMI", "arXiv preprint".
 #   year      integer.
 #   award     optional -> accent badge, e.g. "Oral", "Spotlight", "Best Paper".
-#   tagline   optional one-liner, shown on homepage cards only.
+#   tagline   optional one-line result (lead with the strongest number; wrap
+#             figures in `backticks` to set them in the mono accent style), shown
+#             under homepage "Selected work" entries.
 #   links     any of: paper, code, project, model, slides, video, poster, bibtex.
 #             Only present keys render; the label is the capitalized key name.
-#   media     optional. Omit entirely -> a tasteful gradient placeholder.
+#   home      optional homepage-only overrides: venue (text), links (extra
+#             {label, url} list), media. Used to show a conference paper and
+#             its journal extension as one entry.
+#   media     optional teaser, 16:10 (960x600 is plenty). Prefer the project's
+#             own animation (muted MP4 + poster frame); otherwise a figure that
+#             shows the paper's core message, cropped tight.
 #     type: image  -> { src, alt }
 #     type: video  -> { src, poster, alt }   (poster required)
 #
@@ -25,13 +33,50 @@
 # images/pubs/<id>.* and add the `media:` block. That's it.
 # =============================================================================
 
+- id: interlacedar
+  selected: true
+  rank: 4
+  title: "Interlaced Autoregressive Image Generation"
+  authors: "Yiran Zhang, Peihan Tu, Mingkai Zheng, Hongyi Huang, Shan You, Lang Huang"
+  venue: "TMLR"
+  year: 2026
+  tagline: "Interlaced, coarse-to-fine decoding generates a 16×16 token grid in `10` steps instead of `256`, over `16×` faster than size-matched raster-scan AR (FID `3.26` with InterlacedAR-XL)."
+  links:
+    paper: https://openreview.net/forum?id=n9y2UqZt9w
+  media:
+    type: video
+    src: /images/pubs/interlacedar.mp4
+    poster: /images/pubs/interlacedar-poster.jpg
+    alt: "Raster-scan AR vs. InterlacedAR at the same pace per decoding step: InterlacedAR fills the image coarse-to-fine and finishes in 10 steps while raster-scan has decoded only the first row"
+
+- id: jam
+  selected: true
+  rank: 1
+  title: "Vision-Language-Action or World-Action? Just Action Models"
+  authors: "Yonghao Yu, Lang Huang^, Runyi Li, Toshihiko Yamasaki"
+  author_note: "^ Corresponding author"
+  venue: "arXiv preprint"
+  year: 2026
+  tagline: "Learning from future features instead of generating frames lifts LIBERO-Plus success over FastWAM from `55.3%` to `64.5%`, with `73%` less training compute."
+  links:
+    paper: https://arxiv.org/abs/2610.37219
+    code: https://github.com/y0urOy/JAM
+    project: https://y0uroy.github.io/JAM/
+    model: https://huggingface.co/y0urOy/JAM
+  media:
+    type: video
+    src: /images/pubs/jam.mp4
+    poster: /images/pubs/jam-poster.jpg
+    alt: "Reading the future from the present: the current frame, the recorded frame 16 steps ahead and its change, and the change decoded from ImageWAM and JAM features"
+
 - id: searchcast
   selected: true
+  rank: 2
   title: "How Good Can Linear Models Be for Time-Series Forecasting?"
   authors: "Lang Huang, Jinglue Xu, Luke Darlow"
   venue: "arXiv preprint"
   year: 2026
-  tagline: "Search-tuned linear models rival deep forecasters at a fraction of the cost."
+  tagline: "Search-tuned linear models beat Transformer, MLP, and CNN forecasters on `6 of 8` benchmarks."
   links:
     paper: https://arxiv.org/abs/2606.27282
     code: https://github.com/SakanaAI/SearchCast
@@ -40,75 +85,96 @@
     type: video
     src: /images/pubs/searchcast.mp4
     poster: /images/pubs/searchcast-poster.jpg
-    alt: "Interactive time-series forecasting playground from SearchCast"
+    alt: "As the forecast horizon sweeps from 24 to 720, the searched optimal lookback grows, plateaus, or shrinks per dataset"
 
 - id: video-mirai
   selected: true
+  rank: 3
   title: "Video-Mirai: Autoregressive Video Diffusion Models Need Foresight"
   authors: "Yonghao Yu, Lang Huang^, Runyi Li, Zerun Wang, Toshihiko Yamasaki"
   author_note: "^ Corresponding author"
-  venue: "arXiv preprint"
+  venue: "NeurIPS"
   year: 2026
-  tagline: "Real-time autoregressive video generation that plans ahead with foresight."
+  tagline: "Training-time foresight lifts 30-second subject consistency from `84.9` to `88.5`, with no inference overhead."
   links:
     paper: https://arxiv.org/abs/2606.03971
     code: https://github.com/y0urOy/Video-Mirai
     project: https://y0uroy.github.io/Video-Mirai/
     model: https://huggingface.co/y0urOy/Video-Mirai
   media:
-    type: image
-    src: /images/pubs/video-mirai.jpg
-    alt: "A frame generated by Video-Mirai: a creature in a glowing forest"
+    type: video
+    src: /images/pubs/video-mirai.mp4
+    poster: /images/pubs/video-mirai-poster.jpg
+    alt: "Decoding the future from the current hidden state: the baseline's readout resembles the current frame, Video-Mirai's resembles the future frame"
 
 - id: mirai
   selected: true
+  rank: 5
   title: "Mirai: Autoregressive Visual Generation Needs Foresight"
   authors: "Yonghao Yu, Lang Huang^, Zerun Wang, Runyi Li, Toshihiko Yamasaki"
   author_note: "^ Corresponding author"
   venue: "CVPR"
   year: 2026
-  tagline: "Foresight tokens accelerate and improve autoregressive image generation."
+  tagline: "Foresight speeds up autoregressive image models' convergence by up to `10×` and cuts FID from `5.34` to `4.34`."
   links:
     paper: https://arxiv.org/abs/2601.14671
     code: https://github.com/y0urOy/Mirai-Code
     project: https://y0uroy.github.io/Mirai/
   media:
-    type: image
-    src: /images/pubs/mirai.jpg
-    alt: "Images generated by Mirai compared with a LlamaGen baseline"
+    type: video
+    src: /images/pubs/mirai.mp4
+    poster: /images/pubs/mirai-poster.jpg
+    alt: "Foresight during autoregressive generation: each token is aligned with representations of future positions (Mirai-E) or of a bidirectional model (Mirai-I)"
 
 - id: greenmim
   selected: true
+  rank: 7
   title: "Green Hierarchical Vision Transformer for Masked Image Modeling"
   authors: "Lang Huang, Shan You, Mingkai Zheng, Fei Wang, Chen Qian, Toshihiko Yamasaki"
   venue: "NeurIPS"
   year: 2022
-  tagline: "Masked image modeling on hierarchical ViTs, 2.7x faster with 70% less memory."
+  tagline: "Masked image modeling for hierarchical ViTs, trained `2.7×` faster with `70%` less GPU memory."
   links:
     paper: https://arxiv.org/abs/2205.13515
     code: https://github.com/LayneH/GreenMIM
+  media:
+    type: video
+    src: /images/pubs/greenmim.mp4
+    poster: /images/pubs/greenmim-poster.jpg
+    alt: "Group window attention: visible patches from local windows are packed into equal-size groups, and attention is masked to stay within each window"
 
 - id: simmatch
-  selected: true
+  selected: false
   title: "SimMatch: Semi-supervised Learning with Similarity Matching"
   authors: "Mingkai Zheng, Shan You, Lang Huang, Fei Wang, Chen Qian, Chang Xu"
   venue: "CVPR"
   year: 2022
-  tagline: "Semi-supervised learning that couples semantic and instance similarity."
+  tagline: "Matching semantic and instance similarity reaches `67.2%` / `74.4%` ImageNet top-1 with 1% / 10% of labels."
   links:
     paper: https://arxiv.org/abs/2203.06915
-    code: https://github.com/KyleZheng1997/simmatch
+    # code link removed 2026-07: github.com/KyleZheng1997/simmatch README now says
+    # "Takeover by omkumar13 for responsible disclosure" -- repo appears hijacked.
+  media:
+    type: video
+    src: /images/pubs/simmatch.mp4
+    poster: /images/pubs/simmatch-poster.jpg
+    alt: "An unlabeled sample is compared with class centers and with a labeled memory buffer; unfolding and aggregation let the semantic and instance pseudo-labels calibrate each other"
 
 - id: lewel
-  selected: true
+  selected: false
   title: "Learning Where to Learn in Cross-View Self-Supervised Learning"
   authors: "Lang Huang, Shan You, Mingkai Zheng, Fei Wang, Chen Qian, Toshihiko Yamasaki"
   venue: "CVPR"
   year: 2022
-  tagline: "Adaptively aligned embeddings that boost both image- and dense-level SSL."
+  tagline: "Learned spatial alignment improves MoCo v2 and BYOL on classification, segmentation, and detection at once."
   links:
     paper: https://arxiv.org/abs/2203.14898
     code: https://github.com/LayneH/LEWEL
+  media:
+    type: video
+    src: /images/pubs/lewel.mp4
+    poster: /images/pubs/lewel-poster.jpg
+    alt: "Two augmented views of one image and LEWEL's learned alignment maps: each map selects the same region in both views"
 
 - id: lightvit
   selected: false
@@ -119,6 +185,10 @@
   links:
     paper: https://arxiv.org/abs/2207.05557
     code: https://github.com/hunto/LightViT
+  media:
+    type: image
+    src: /images/pubs/lightvit.jpg
+    alt: "LightViT architecture with local-global broadcast attention"
 
 - id: hrformer
   selected: false
@@ -129,16 +199,36 @@
   links:
     paper: https://arxiv.org/abs/2110.09408
     code: https://github.com/HRNet/HRFormer
+  media:
+    type: video
+    src: /images/pubs/hrformer.mp4
+    poster: /images/pubs/hrformer-poster.jpg
+    alt: "HRFormer + OCR semantic segmentation on a street-scene video"
 
 - id: sat-tpami
-  selected: false
+  selected: true
+  rank: 6
   title: "Self-Adaptive Training: Bridging Supervised and Self-Supervised Learning"
   authors: "Lang Huang, Chao Zhang, Hongyang Zhang"
   venue: "TPAMI"
   year: 2022
+  tagline: "Calibrating training with the model's own predictions beats ERM under label and adversarial noise, turns double descent into single descent, and carries over to self-supervised learning."
+  home:                       # homepage shows NeurIPS 2020 + TPAMI 2022 as one entry
+    venue: "NeurIPS 2020 · TPAMI 2022"
+    links:
+      - { label: "NeurIPS 2020", url: "https://arxiv.org/abs/2002.10319" }
+    media:
+      type: video
+      src: /images/pubs/sat.mp4
+      poster: /images/pubs/sat-poster.jpg
+      alt: "A mislabeled image's training target moves from the wrong label to the model's own prediction, while clean test accuracy keeps rising for SAT and decays for ERM (CIFAR-10, 40% corrupted labels)"
   links:
     paper: https://arxiv.org/abs/2101.08732
     code: https://github.com/LayneH/self-adaptive-training
+  media:
+    type: image
+    src: /images/pubs/sat-tpami.jpg
+    alt: "Self-adaptive training pipeline for self-supervised learning"
 
 - id: sat
   selected: false
@@ -146,9 +236,15 @@
   authors: "Lang Huang, Chao Zhang, Hongyang Zhang"
   venue: "NeurIPS"
   year: 2020
+  tagline: "Calibrating training with the model's own predictions beats ERM under random and adversarial noise and turns double descent into single descent."
   links:
     paper: https://arxiv.org/abs/2002.10319
     code: https://github.com/LayneH/self-adaptive-training
+  media:
+    type: video
+    src: /images/pubs/sat.mp4
+    poster: /images/pubs/sat-poster.jpg
+    alt: "A mislabeled image's training target moves from the wrong label to the model's own prediction, while clean test accuracy keeps rising for SAT and decays for ERM (CIFAR-10, 40% corrupted labels)"
 
 - id: p2net
   selected: false
@@ -159,23 +255,41 @@
   links:
     paper: https://arxiv.org/abs/1910.10111
     code: https://github.com/ggjy/P2Net.pytorch
+  media:
+    type: image
+    src: /images/pubs/p2net.jpg
+    alt: "Query and gallery pedestrians with human-parsing maps; parsing misses backpacks and bags"
 
 - id: isa
-  selected: false
+  selected: true
+  rank: 8
   title: "Interlaced Sparse Self-Attention for Semantic Segmentation"
   authors: "Lang Huang, Yuhui Yuan, Jianyuan Guo, Chao Zhang, Xilin Chen, Jingdong Wang"
   venue: "arXiv preprint"
   year: 2019
+  tagline: "Factorizes dense self-attention into one long-range and one short-range sparse attention, so every pixel still sees all others at a fraction of the memory and compute."
   links:
     paper: https://arxiv.org/abs/1907.12273
     code: https://github.com/openseg-group/openseg.pytorch
+  media:
+    type: video
+    src: /images/pubs/isa.mp4
+    poster: /images/pubs/isa-poster.jpg
+    alt: "Self-attention links a pixel to all 63 others; interlaced sparse self-attention reaches every pixel in two sparse steps (15 + 3 links)"
 
 - id: ocnet
-  selected: false
+  selected: true
+  rank: 9
   title: "OCNet: Object Context for Semantic Segmentation"
   authors: "Yuhui Yuan, Lang Huang, Jianyuan Guo, Chao Zhang, Xilin Chen, Jingdong Wang"
   venue: "IJCV"
   year: 2021
+  tagline: "Object context: each pixel aggregates features from the pixels of its own object, computed efficiently with interlaced sparse self-attention."
   links:
     paper: https://arxiv.org/abs/1809.00916
     code: https://github.com/openseg-group/openseg.pytorch
+  media:
+    type: video
+    src: /images/pubs/ocnet.mp4
+    poster: /images/pubs/ocnet-poster.jpg
+    alt: "Object context on Cityscapes scenes: a query pixel on a car, a person, and the road links to the pixels of its own category, which light up"

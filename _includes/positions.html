@@ -1,0 +1,8 @@
+<dl class="positions">
+  {%- for p in site.data.openings %}
+  <div>
+    <dt>{{ p.role }}</dt>
+    <dd>{{ p.route | markdownify | remove: '<p>' | remove: '</p>' | strip }}</dd>
+  </div>
+  {%- endfor %}
+</dl>

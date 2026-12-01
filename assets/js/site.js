@@ -1,74 +1,95 @@
-/* Site behavior: theme toggle, lazy autoplaying video, scroll-reveal, nav shadow.
-   Vanilla, dependency-free. The no-flash theme setup lives inline in <head>. */
+/* Site behaviour: theme toggle + teaser videos. Vanilla JS, no dependencies.
+   The saved theme is applied inline in <head> so the page never flashes. */
 (function () {
   "use strict";
   var root = document.documentElement;
 
-  // ---- Theme toggle -------------------------------------------------------
-  var toggle = document.getElementById("theme-toggle");
-  function effectiveTheme() {
-    var attr = root.getAttribute("data-theme");
-    if (attr) return attr;
-    return matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  // ---- Header: hairline once scrolled + reading-progress line --------------
+  var header = document.getElementById("site-header");
+  var bar = document.getElementById("site-progress");
+  if (header) {
+    var queued = false;
+    var paint = function () {
+      queued = false;
+      var y = window.scrollY || 0;
+      header.classList.toggle("is-scrolled", y > 4);
+      if (bar) {
+        var max = document.documentElement.scrollHeight - window.innerHeight;
+        bar.style.transform = "scaleX(" + (max > 0 ? Math.min(1, y / max) : 0) + ")";
+      }
+    };
+    var queue = function () { if (!queued) { queued = true; window.requestAnimationFrame(paint); } };
+    window.addEventListener("scroll", queue, { passive: true });
+    window.addEventListener("resize", queue);
+    paint();
   }
+
+  // ---- Theme toggle --------------------------------------------------------
+  var toggle = document.getElementById("theme-toggle");
+  var dark = window.matchMedia("(prefers-color-scheme: dark)");
+  function theme() { return root.getAttribute("data-theme") || (dark.matches ? "dark" : "light"); }
+  function sync() { if (toggle) toggle.setAttribute("aria-pressed", String(theme() === "dark")); }
   if (toggle) {
-    var sync = function () { toggle.setAttribute("aria-pressed", effectiveTheme() === "dark"); };
     sync();
     toggle.addEventListener("click", function () {
-      var next = effectiveTheme() === "dark" ? "light" : "dark";
+      var next = theme() === "dark" ? "light" : "dark";
       root.setAttribute("data-theme", next);
       try { localStorage.setItem("theme", next); } catch (e) {}
       sync();
     });
   }
 
-  // ---- Sticky-nav shadow --------------------------------------------------
-  var nav = document.getElementById("site-nav");
-  if (nav) {
-    var onScroll = function () { nav.classList.toggle("is-stuck", window.scrollY > 8); };
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
+  // ---- "Selected work · 03 / 08" -------------------------------------------
+  // The pinned section label counts the entry you are reading.
+  var counter = document.querySelector(".section__count [data-current]");
+  var entries = document.querySelectorAll(".pubs--featured .pub");
+  if (counter && entries.length) {
+    var ticking = false;
+    var update = function () {
+      ticking = false;
+      var line = window.innerHeight * 0.3, cur = 0;
+      for (var i = 0; i < entries.length; i++) {
+        if (entries[i].getBoundingClientRect().top <= line) cur = i;
+      }
+      // At the very bottom the last entry can't reach the line; count it anyway
+      // once it is fully on screen.
+      var last = entries[entries.length - 1].getBoundingClientRect();
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2 && last.bottom <= window.innerHeight) cur = entries.length - 1;
+      var txt = (cur + 1 < 10 ? "0" : "") + (cur + 1);
+      if (counter.textContent !== txt) counter.textContent = txt;
+    };
+    window.addEventListener("scroll", function () {
+      if (!ticking) { ticking = true; window.requestAnimationFrame(update); }
+    }, { passive: true });
+    window.addEventListener("load", update);
+    update();
   }
 
-  // ---- Lazy autoplaying teaser videos ------------------------------------
-  var reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // ---- Teaser videos ------------------------------------------------------
+  // Muted loops that autoplay while on screen and pause when scrolled away, so
+  // only visible teasers download and decode. Visitors who ask for reduced
+  // motion (or Data Saver) get the poster frame plus native controls instead.
+  var videos = document.querySelectorAll("video[data-src]");
+  if (!videos.length) return;
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var saveData = navigator.connection && navigator.connection.saveData;
-  var vids = document.querySelectorAll("video[data-src]");
-  if (vids.length) {
-    if (!("IntersectionObserver" in window) || reduced || saveData) {
-      // No autoplay: load the source and expose controls instead.
-      Array.prototype.forEach.call(vids, function (v) {
-        if (v.dataset.src) { v.src = v.dataset.src; v.controls = true; }
-      });
-    } else {
-      var vio = new IntersectionObserver(function (entries) {
-        entries.forEach(function (e) {
-          var v = e.target;
-          if (e.isIntersecting) {
-            if (!v.src) v.src = v.dataset.src;
-            var p = v.play();
-            if (p && p.catch) p.catch(function () { v.controls = true; });
-          } else if (v.src) {
-            v.pause();
-          }
-        });
-      }, { rootMargin: "150px 0px" });
-      Array.prototype.forEach.call(vids, function (v) { vio.observe(v); });
-    }
-  }
 
-  // ---- Scroll-reveal ------------------------------------------------------
-  var reveals = document.querySelectorAll(".reveal");
-  if (reveals.length) {
-    if ("IntersectionObserver" in window && root.classList.contains("motion-ok")) {
-      var rio = new IntersectionObserver(function (entries, obs) {
-        entries.forEach(function (e) {
-          if (e.isIntersecting) { e.target.classList.add("is-visible"); obs.unobserve(e.target); }
-        });
-      }, { rootMargin: "0px 0px -8% 0px", threshold: 0.04 });
-      Array.prototype.forEach.call(reveals, function (el) { rio.observe(el); });
-    } else {
-      Array.prototype.forEach.call(reveals, function (el) { el.classList.add("is-visible"); });
-    }
+  function host(v) { return v.closest(".pub") || v.parentNode; }
+  function load(v) { if (!v.getAttribute("src")) v.src = v.dataset.src; }
+  function play(v) {
+    load(v);
+    var p = v.play();
+    host(v).classList.add("is-playing");
+    if (p && p.catch) p.catch(function () { host(v).classList.remove("is-playing"); });
   }
+  function stop(v) { if (!v.paused) v.pause(); host(v).classList.remove("is-playing"); }
+
+  if (reduce || saveData || !("IntersectionObserver" in window)) {
+    Array.prototype.forEach.call(videos, function (v) { load(v); v.controls = true; });
+    return;
+  }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) { if (e.isIntersecting) play(e.target); else stop(e.target); });
+  }, { rootMargin: "100px 0px", threshold: 0.25 });
+  Array.prototype.forEach.call(videos, function (v) { io.observe(v); });
 })();

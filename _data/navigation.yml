@@ -1,4 +1,5 @@
-# Primary nav (rendered in _includes/nav.html)
+# Primary nav (rendered in _includes/header.html). `highlight: true` marks the
+# recruiting link (accent color + dot).
 main:
   - title: "Publications"
     url: /publications/
@@ -6,3 +7,6 @@ main:
     url: /cv/
   - title: "Blog"
     url: /year-archive/
+  - title: "Join us"
+    url: /join/
+    highlight: true

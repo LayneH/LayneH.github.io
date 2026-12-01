@@ -52,11 +52,6 @@ kramdown:
   auto_ids: true
   smart_quotes: lsquo,rsquo,ldquo,rdquo
 
-# Sass — legacy Ruby Sass (matches GitHub Pages). Avoid CSS min()/max() here;
-# use clamp()/calc() instead.
-sass:
-  sass_dir: _sass
-  style: compressed
 
 # Defaults
 defaults:
@@ -83,3 +78,14 @@ whitelist:
   - jekyll-feed
   - jekyll-sitemap
   - jekyll-redirect-from
+
+# Repo files that should not be published.
+exclude:          # replaces Jekyll's defaults, so list them too
+  - README.md
+  - LICENSE
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+  - node_modules
+  - .bundle
+  - .jekyll-cache

@@ -1,11 +1,12 @@
+{%- assign email = site.author.email | replace: '[at]', '@' | replace: '[dot]', '.' -%}
 <footer class="site-footer">
-  <div class="container site-footer__inner">
-    <span>© {{ site.time | date: '%Y' }} Lang Huang</span>
-    <div class="site-footer__links">
-      {% include social-links.html %}
-      <a class="footer-rss" href="{{ '/feed.xml' | relative_url }}" aria-label="RSS feed">
-        <svg aria-hidden="true"><use href="#i-rss"/></svg>
-      </a>
-    </div>
+  <div class="wrap site-footer__inner">
+    <span>© {{ site.time | date: '%Y' }} {{ site.author.name }} <span class="build">· build {{ site.time | date: '%Y-%m-%d' }}{% if site.github.build_revision %} · {{ site.github.build_revision | slice: 0, 7 }}{% endif %}</span></span>
+    <span class="site-footer__links">
+      <a href="mailto:{{ email }}">Email</a>
+      <a href="{{ site.author.googlescholar }}" target="_blank" rel="noopener">Scholar</a>
+      <a href="https://github.com/{{ site.author.github }}" target="_blank" rel="noopener">GitHub</a>
+      <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
+    </span>
   </div>
 </footer>
