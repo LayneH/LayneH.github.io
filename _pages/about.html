@@ -2,7 +2,7 @@
 permalink: /
 title: "Lang Huang"
 layout: default
-loop: true
+selftrain: true
 redirect_from:
   - /about/
   - /about.html
@@ -10,7 +10,6 @@ redirect_from:
 {%- assign email = site.author.email | replace: '[at]', '@' | replace: '[dot]', '.' -%}
 
 <section class="intro row" aria-label="About">
-  <div class="intro__bg" aria-hidden="true"><canvas id="loop"></canvas></div>
   <img class="intro__photo" src="{{ site.author.avatar | relative_url }}" width="600" height="800"
        alt="Portrait of Lang Huang" fetchpriority="high" decoding="async">
 
@@ -34,12 +33,11 @@ redirect_from:
   </div>
 </section>
 
-<section class="section row" id="research">
+<section class="section row research" id="research">
   <div class="section__label"><h2>Research</h2></div>
-  <div>
-    <p class="lede">Toward self-improving models — efficient to build, train, and adapt.</p>
-    {% include themes.html %}
-  </div>
+  <p class="lede">Toward self-improving models — efficient to build, train, and adapt.</p>
+  <figure class="selftrain"><canvas id="selftrain" role="img" aria-label="Animation: starting from two labeled points, a model labels the rest of the data itself, and its decision boundary bends to fit the data."></canvas></figure>
+  {% include themes.html %}
 </section>
 
 <section class="section row" id="news">

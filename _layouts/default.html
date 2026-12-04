@@ -12,8 +12,8 @@
   </main>
   {% include footer.html %}
   <script src="{{ '/assets/js/site.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
-  {%- if page.loop %}
-  <script src="{{ '/assets/js/loop.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
+  {%- if page.selftrain %}
+  <script src="{{ '/assets/js/selftrain.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
   {%- endif %}
 </body>
 </html>

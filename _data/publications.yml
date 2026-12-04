@@ -15,8 +15,10 @@
 #   venue     short form, e.g. "CVPR", "NeurIPS", "TPAMI", "arXiv preprint".
 #   year      integer.
 #   award     optional -> accent badge, e.g. "Oral", "Spotlight", "Best Paper".
-#   tagline   optional one-line result (lead with the strongest number; wrap
-#             figures in `backticks` to set them in the mono accent style), shown
+#   tagline   optional one-liner. Lead with the insight (the one idea to
+#             remember); add a number only when the number IS the point
+#             (e.g. "256 steps -> 10", "10x faster"). Wrap figures in
+#             `backticks` to set them in the mono accent style. Shown
 #             under homepage "Selected work" entries.
 #   links     any of: paper, code, project, model, slides, video, poster, bibtex.
 #             Only present keys render; the label is the capitalized key name.
@@ -40,7 +42,7 @@
   authors: "Yiran Zhang, Peihan Tu, Mingkai Zheng, Hongyi Huang, Shan You, Lang Huang"
   venue: "TMLR"
   year: 2026
-  tagline: "Interlaced, coarse-to-fine decoding generates a 16×16 token grid in `10` steps instead of `256`, over `16×` faster than size-matched raster-scan AR (FID `3.26` with InterlacedAR-XL)."
+  tagline: "Images are not 1-D sequences: decoding them coarse-to-fine, like an interlaced PNG, turns `256` sequential steps into `10`."
   links:
     paper: https://openreview.net/forum?id=n9y2UqZt9w
   media:
@@ -57,7 +59,7 @@
   author_note: "^ Corresponding author"
   venue: "arXiv preprint"
   year: 2026
-  tagline: "Learning from future features instead of generating frames lifts LIBERO-Plus success over FastWAM from `55.3%` to `64.5%`, with `73%` less training compute."
+  tagline: "Robot policies can learn from the future without generating it: predicting features of what comes next outperforms world-action models at a fraction of their training cost."
   links:
     paper: https://arxiv.org/abs/2610.37219
     code: https://github.com/y0urOy/JAM
@@ -76,7 +78,7 @@
   authors: "Lang Huang, Jinglue Xu, Luke Darlow"
   venue: "arXiv preprint"
   year: 2026
-  tagline: "Search-tuned linear models beat Transformer, MLP, and CNN forecasters on `6 of 8` benchmarks."
+  tagline: "Most of the gap between linear and deep forecasters is preprocessing, not capacity: tune it, and plain ridge regression beats deep forecasters on most benchmarks."
   links:
     paper: https://arxiv.org/abs/2606.27282
     code: https://github.com/SakanaAI/SearchCast
@@ -95,7 +97,7 @@
   author_note: "^ Corresponding author"
   venue: "NeurIPS"
   year: 2026
-  tagline: "Training-time foresight lifts 30-second subject consistency from `84.9` to `88.5`, with no inference overhead."
+  tagline: "Causal video generators must predict from the past, but need not learn only from it: future-aware training targets keep long videos consistent, with inference untouched."
   links:
     paper: https://arxiv.org/abs/2606.03971
     code: https://github.com/y0urOy/Video-Mirai
@@ -115,7 +117,7 @@
   author_note: "^ Corresponding author"
   venue: "CVPR"
   year: 2026
-  tagline: "Foresight speeds up autoregressive image models' convergence by up to `10×` and cuts FID from `5.34` to `4.34`."
+  tagline: "Next-token supervision is myopic for images: a glimpse of future tokens during training speeds up convergence by up to `10×`, with nothing changed at inference."
   links:
     paper: https://arxiv.org/abs/2601.14671
     code: https://github.com/y0urOy/Mirai-Code
@@ -133,7 +135,7 @@
   authors: "Lang Huang, Shan You, Mingkai Zheng, Fei Wang, Chen Qian, Toshihiko Yamasaki"
   venue: "NeurIPS"
   year: 2022
-  tagline: "Masked image modeling for hierarchical ViTs, trained `2.7×` faster with `70%` less GPU memory."
+  tagline: "Hierarchical ViTs can drop masked patches too: packing the visible ones into equal-size windows makes masked image modeling `2.7×` faster."
   links:
     paper: https://arxiv.org/abs/2205.13515
     code: https://github.com/LayneH/GreenMIM
@@ -149,7 +151,7 @@
   authors: "Mingkai Zheng, Shan You, Lang Huang, Fei Wang, Chen Qian, Chang Xu"
   venue: "CVPR"
   year: 2022
-  tagline: "Matching semantic and instance similarity reaches `67.2%` / `74.4%` ImageNet top-1 with 1% / 10% of labels."
+  tagline: "Class prototypes and individual labeled examples offer two views of similarity; letting each calibrate the other gives more reliable pseudo-labels."
   links:
     paper: https://arxiv.org/abs/2203.06915
     # code link removed 2026-07: github.com/KyleZheng1997/simmatch README now says
@@ -166,7 +168,7 @@
   authors: "Lang Huang, Shan You, Mingkai Zheng, Fei Wang, Chen Qian, Toshihiko Yamasaki"
   venue: "CVPR"
   year: 2022
-  tagline: "Learned spatial alignment improves MoCo v2 and BYOL on classification, segmentation, and detection at once."
+  tagline: "Where an embedding pools from matters: learned alignment maps let two augmented views agree on the same regions, helping classification and dense prediction alike."
   links:
     paper: https://arxiv.org/abs/2203.14898
     code: https://github.com/LayneH/LEWEL
@@ -212,7 +214,7 @@
   authors: "Lang Huang, Chao Zhang, Hongyang Zhang"
   venue: "TPAMI"
   year: 2022
-  tagline: "Calibrating training with the model's own predictions beats ERM under label and adversarial noise, turns double descent into single descent, and carries over to self-supervised learning."
+  tagline: "A model's own predictions can teach better than its noisy labels: learning from them prevents memorization, turns double descent into single descent, and carries over to self-supervised learning."
   home:                       # homepage shows NeurIPS 2020 + TPAMI 2022 as one entry
     venue: "NeurIPS 2020 · TPAMI 2022"
     links:
@@ -236,7 +238,7 @@
   authors: "Lang Huang, Chao Zhang, Hongyang Zhang"
   venue: "NeurIPS"
   year: 2020
-  tagline: "Calibrating training with the model's own predictions beats ERM under random and adversarial noise and turns double descent into single descent."
+  tagline: "A model's own predictions can teach better than its noisy labels: learning from them prevents memorization and turns double descent into single descent."
   links:
     paper: https://arxiv.org/abs/2002.10319
     code: https://github.com/LayneH/self-adaptive-training
@@ -267,7 +269,7 @@
   authors: "Lang Huang, Yuhui Yuan, Jianyuan Guo, Chao Zhang, Xilin Chen, Jingdong Wang"
   venue: "arXiv preprint"
   year: 2019
-  tagline: "Factorizes dense self-attention into one long-range and one short-range sparse attention, so every pixel still sees all others at a fraction of the memory and compute."
+  tagline: "Global context does not need dense attention: one long-range and one short-range sparse step let every pixel reach every other, at a fraction of the cost."
   links:
     paper: https://arxiv.org/abs/1907.12273
     code: https://github.com/openseg-group/openseg.pytorch
@@ -284,7 +286,7 @@
   authors: "Yuhui Yuan, Lang Huang, Jianyuan Guo, Chao Zhang, Xilin Chen, Jingdong Wang"
   venue: "IJCV"
   year: 2021
-  tagline: "Object context: each pixel aggregates features from the pixels of its own object, computed efficiently with interlaced sparse self-attention."
+  tagline: "A pixel takes its label from the object it belongs to, so its context should be that object's pixels — estimated efficiently with interlaced sparse self-attention."
   links:
     paper: https://arxiv.org/abs/1809.00916
     code: https://github.com/openseg-group/openseg.pytorch

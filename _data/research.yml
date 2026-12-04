@@ -1,7 +1,7 @@
 # Research themes, shown as numbered columns under "Research" on the homepage.
 - title: "Modeling"
-  desc: "Efficient foundation models for vision and language — autoregressive and diffusion transformers."
+  desc: "Efficient foundation models for vision/language data during training and deployment."
 - title: "Learning"
-  desc: "Data-efficient learning that surfaces hidden self-supervision from limited or noisy labels."
+  desc: "Data-efficient learning that surfaces hidden self-supervision."
 - title: "Adapting"
-  desc: "Neural networks in weight space — merging, composition, and generation for instant adaptation."
+  desc: "Instant and continual adaptation in weight space and test time."

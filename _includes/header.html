@@ -1,7 +1,7 @@
 <header class="site-header" id="site-header">
   <div class="site-progress" aria-hidden="true"><span id="site-progress"></span></div>
   <div class="wrap site-header__inner">
-    <a class="brand" href="{{ '/' | relative_url }}"><span class="brand__mark" aria-hidden="true">LH</span><span class="brand__name">{{ site.author.name }}</span></a>
+    <a class="brand" href="{{ '/' | relative_url }}"><svg class="brand__mark" viewBox="0 0 64 64" data-fixed="40.32 23.68" aria-hidden="true" focusable="false"><g class="brand__z" fill="currentColor"><path d="M6 6h13v39h39v13H6z"/><path d="M23.16 14.84h6.5v19.5h19.5v6.5H23.16z"/><path d="M31.74 19.26h3.25v9.75h9.75v3.25H31.74z"/><path d="M36.03 21.47h1.625v4.875h4.875v1.625H36.03z"/><path d="M38.175 22.575h0.812v2.438h2.438v0.812H38.175z"/><path d="M39.248 23.128h0.406v1.219h1.219v0.406H39.248z"/><path d="M39.784 23.404h0.203v0.609h0.609v0.203H39.784z"/><path d="M40.052 23.542h0.102v0.305h0.305v0.102H40.052z"/></g><rect class="brand__pt" x="38.02" y="21.38" width="4.6" height="4.6"/></svg><span class="brand__name">{{ site.author.name }}</span></a>
     <nav class="site-nav" aria-label="Primary">
       {%- for item in site.data.navigation.main %}
       {%- assign current = false -%}

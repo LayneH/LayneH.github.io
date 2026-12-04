@@ -25,7 +25,7 @@ source of truth, light and dark themes.
   authors: "Lang Huang, Coauthor Two"   # "Lang Huang" is bolded automatically
   venue: "NeurIPS"
   year: 2027
-  tagline: "Lead with the strongest result: X beats Y by Z on W."
+  tagline: "Lead with the insight; add a number only when it is the point."
   links: { paper: https://arxiv.org/abs/…, code: https://github.com/…, project: https://… }
   media:
     type: image                # image | video

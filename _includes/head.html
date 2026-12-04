@@ -17,6 +17,13 @@
     var t = localStorage.getItem("theme");
     if (t === "dark" || t === "light") document.documentElement.setAttribute("data-theme", t);
   } catch (e) {}
+  /* Build the logo in on the first page of a visit only. */
+  try {
+    if (!sessionStorage.getItem("mark") && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      document.documentElement.classList.add("mark-intro");
+      sessionStorage.setItem("mark", "1");
+    }
+  } catch (e) {}
 </script>
 <meta name="theme-color" content="#faf9f5" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#111412" media="(prefers-color-scheme: dark)">

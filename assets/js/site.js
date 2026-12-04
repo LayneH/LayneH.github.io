@@ -24,6 +24,40 @@
     paint();
   }
 
+  // ---- Logo: endless zoom on hover ------------------------------------------
+  // Each L is the previous one under p -> c + k(p - c), so scaling by 1/k about
+  // the fixed point c maps the mark onto itself: the zoom loops without a seam.
+  // On leave it finishes the current step, so it always comes to rest intact.
+  var mark = document.querySelector(".brand__mark");
+  if (mark && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    var zg = mark.querySelector(".brand__z");
+    var c = mark.getAttribute("data-fixed").split(" ").map(Number);
+    var K = 0.5, STEP_MS = 1700;
+    var phase = 0, running = false, leaving = false, last = 0, began = 0;
+    var setScale = function (s) {
+      zg.setAttribute("transform", s === 1 ? "" :
+        "translate(" + c[0] + " " + c[1] + ") scale(" + s + ") translate(" + -c[0] + " " + -c[1] + ")");
+    };
+    var frame = function (ts) {
+      if (!last) last = began = ts;
+      phase += (ts - last) * Math.min(1, (ts - began) / 400) / STEP_MS; // ease in
+      last = ts;
+      if (phase >= 1) {
+        if (leaving) { phase = 0; last = 0; running = false; setScale(1); return; }
+        phase -= 1;
+      }
+      setScale(Math.pow(1 / K, phase));
+      window.requestAnimationFrame(frame);
+    };
+    var zoomIn = function () { leaving = false; if (!running) { running = true; window.requestAnimationFrame(frame); } };
+    var zoomOut = function () { leaving = true; };
+    var brand = mark.parentNode;
+    brand.addEventListener("mouseenter", zoomIn);
+    brand.addEventListener("mouseleave", zoomOut);
+    brand.addEventListener("focus", zoomIn);
+    brand.addEventListener("blur", zoomOut);
+  }
+
   // ---- Theme toggle --------------------------------------------------------
   var toggle = document.getElementById("theme-toggle");
   var dark = window.matchMedia("(prefers-color-scheme: dark)");

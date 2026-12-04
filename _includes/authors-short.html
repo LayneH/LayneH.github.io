@@ -1,0 +1,26 @@
+{%- comment -%}
+Abbreviated author list: "Yonghao Yu, Lang Huang^" -> "Y. Yu, L. Huang^".
+Hyphenated given names keep the hyphen ("Jin-Ge Yao" -> "J.-G. Yao"); markers
+(^, *) travel through; the site author is bolded.
+  include.authors   the comma-separated author string from publications.yml
+{%- endcomment -%}
+{%- assign names = include.authors | split: ', ' -%}
+{%- capture out -%}
+{%- for n in names -%}
+  {%- assign mark = '' -%}{%- assign nm = n | strip -%}
+  {%- if nm contains '^' -%}{%- assign mark = mark | append: '^' -%}{%- assign nm = nm | remove: '^' -%}{%- endif -%}
+  {%- if nm contains '*' -%}{%- assign mark = mark | append: '*' -%}{%- assign nm = nm | remove: '*' -%}{%- endif -%}
+  {%- assign parts = nm | split: ' ' -%}
+  {%- assign initials = '' -%}
+  {%- for p in parts -%}
+    {%- unless forloop.last -%}
+      {%- assign hy = p | split: '-' -%}
+      {%- capture ini -%}{%- for h in hy -%}{{ h | slice: 0 }}.{%- unless forloop.last -%}-{%- endunless -%}{%- endfor -%}{%- endcapture -%}
+      {%- assign initials = initials | append: ini | append: ' ' -%}
+    {%- endunless -%}
+  {%- endfor -%}
+  {%- assign short = initials | append: parts.last | escape -%}
+  {%- if nm == site.author.name -%}<strong>{{ short }}</strong>{%- else -%}{{ short }}{%- endif -%}{{ mark }}{%- unless forloop.last -%}, {% endunless -%}
+{%- endfor -%}
+{%- endcapture -%}
+{{- out | strip -}}

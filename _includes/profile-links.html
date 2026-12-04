@@ -2,9 +2,9 @@
 {%- assign email = a.email | replace: '[at]', '@' | replace: '[dot]', '.' -%}
 <ul class="profile-links">
   <li><a href="mailto:{{ email }}"><svg aria-hidden="true"><use href="#i-mail"/></svg><span class="profile-links__label">Email</span></a></li>
-  <li><a href="{{ a.googlescholar }}" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-scholar"/></svg><span class="profile-links__label">Google Scholar</span></a></li>
+  <li><a href="{{ a.googlescholar }}" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-scholar"/></svg><span class="profile-links__label">Scholar</span></a></li>
   <li><a href="https://github.com/{{ a.github }}" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-github"/></svg><span class="profile-links__label">GitHub</span></a></li>
-  <li><a href="https://x.com/{{ a.twitter }}" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-x"/></svg><span class="profile-links__label">X</span></a></li>
+  <li><a href="https://x.com/{{ a.twitter }}" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-x"/></svg><span class="profile-links__label">X (Twitter)</span></a></li>
   <li><a href="https://www.linkedin.com/in/{{ a.linkedin }}" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-linkedin"/></svg><span class="profile-links__label">LinkedIn</span></a></li>
   <li><a href="{{ '/cv/' | relative_url }}"><svg aria-hidden="true"><use href="#i-cv"/></svg><span class="profile-links__label">CV</span></a></li>
 </ul>

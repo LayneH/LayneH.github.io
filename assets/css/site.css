@@ -36,6 +36,7 @@
   --page-w: 62rem;
   --label-w: 10.5rem;
   --col-gap: clamp(1.75rem, 4vw, 3rem);
+  --gutter: 1.5rem;   /* the content column is 3 tracks wide: themes, news, and pub cards share these edges */
   --measure: 66ch;
   color-scheme: light;
 }
@@ -91,7 +92,7 @@ html { -webkit-text-size-adjust: 100%; }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 
 body {
-  overflow-x: clip;   /* the full-bleed intro background must not cause sideways scroll */
+  overflow-x: clip;   /* nothing (e.g. the hover arrow on a long title) may cause sideways scroll */
   margin: 0;
   background: var(--bg);
   color: var(--text);
@@ -177,16 +178,23 @@ pre code { background: none; padding: 0; }
   color: var(--heading);
   letter-spacing: -0.01em;
 }
+/* Logo: an L that contains itself, converging on a green fixed point.
+   site.js zooms it toward that point on hover; the first page of a visit
+   builds it in (the .mark-intro class is set in <head>). */
 .brand__mark {
-  display: inline-grid;
-  place-items: center;
-  width: 1.55rem; height: 1.55rem;
-  border-radius: 4px;
-  background: var(--accent);
-  color: var(--on-accent);
-  font-size: 0.76rem;
-  letter-spacing: -0.02em;
+  display: block;
+  flex: none;
+  width: 1.6rem; height: 1.6rem;
+  overflow: hidden;
 }
+.brand__pt { fill: var(--accent); transform-box: fill-box; transform-origin: center; }
+@keyframes mark-in { from { opacity: 0; } }
+@keyframes mark-pop { from { transform: scale(0); } }
+.mark-intro .brand__z path { animation: mark-in 0.4s ease both; }
+.mark-intro .brand__z path:nth-child(2) { animation-delay: 0.09s; }
+.mark-intro .brand__z path:nth-child(3) { animation-delay: 0.18s; }
+.mark-intro .brand__z path:nth-child(n+4) { animation-delay: 0.27s; }
+.mark-intro .brand__pt { animation: mark-pop 0.5s cubic-bezier(0.3, 1.7, 0.5, 1) 0.45s both; }
 .brand:hover { color: var(--heading); text-decoration: none; }
 .site-nav { display: flex; align-items: center; gap: clamp(1rem, 2.6vw, 1.9rem); }
 .site-nav a {
@@ -336,40 +344,6 @@ pre code { background: none; padding: 0; }
   }
 }
 
-/* ---- Self-improvement field behind the intro (homepage) ----------------- */
-/* Full-bleed, faint, and faded out under the text so the bio stays crisp. */
-.intro { position: relative; isolation: isolate; }
-.intro__bg {
-  position: absolute;
-  z-index: -1;
-  top: -1.5rem;
-  bottom: -2.5rem;
-  left: 50%;
-  width: 100vw;
-  margin-left: -50vw;
-  pointer-events: none;
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 14%, #000 62%, transparent 100%);
-          mask-image: linear-gradient(to bottom, transparent 0%, #000 14%, #000 62%, transparent 100%);
-}
-.intro__bg canvas {
-  display: block;
-  width: 100%;
-  height: 100%;
-  opacity: 0.5;
-  -webkit-mask-image: radial-gradient(ellipse 34% 48% at 55% 58%, rgba(0, 0, 0, 0.08) 0%, rgba(0, 0, 0, 0.28) 45%, #000 100%);
-          mask-image: radial-gradient(ellipse 34% 48% at 55% 58%, rgba(0, 0, 0, 0.08) 0%, rgba(0, 0, 0, 0.28) 45%, #000 100%);
-}
-:root[data-theme="dark"] .intro__bg canvas { opacity: 0.42; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .intro__bg canvas { opacity: 0.42; } }
-@media (max-width: 760px) {
-  /* Phones: keep the field behind the photo and name only. */
-  .intro__bg {
-    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 8%, #000 22%, transparent 40%);
-            mask-image: linear-gradient(to bottom, transparent 0%, #000 8%, #000 22%, transparent 40%);
-  }
-  .intro__bg canvas { opacity: 0.4; -webkit-mask-image: none; mask-image: none; }
-}
-
 /* ---- Sections ----------------------------------------------------------- */
 .section {
   margin-top: clamp(2.75rem, 7vw, 4.25rem);
@@ -406,7 +380,9 @@ pre code { background: none; padding: 0; }
 }
 .section__count [data-current] { color: var(--heading); }
 @media (min-width: 761px) {
-  .section__label { position: sticky; top: calc(var(--nav-h) + 1.25rem); align-self: start; margin-bottom: 0; }
+  .section__label { position: sticky; top: calc(var(--nav-h) + 1.25rem); margin-bottom: 0; }
+  /* Each section label sits on the same baseline as the first line of content beside it. */
+  .section.row > * { align-self: baseline; }
 }
 
 .lede {
@@ -417,11 +393,32 @@ pre code { background: none; padding: 0; }
   max-width: 40ch;
 }
 
+/* ---- Research: lede, then the figure and the themes on one shared rule -- */
+.research {
+  grid-template-areas:
+    "label lede"
+    "fig   themes";
+}
+.research > .section__label { grid-area: label; }
+.research > .lede { grid-area: lede; }
+.research > .selftrain { grid-area: fig; align-self: start; }
+.research > .themes { grid-area: themes; align-self: start; }
+.selftrain {
+  margin: 1.5rem 0 0;          /* = .themes margin-top, so the rules line up */
+  padding-top: 0.8rem;         /* = .theme padding-top */
+  border-top: 1px solid var(--heading);
+}
+.selftrain canvas { display: block; width: 100%; aspect-ratio: 3 / 2; }
+@media (max-width: 760px) {
+  .research { grid-template-areas: "label" "lede" "themes"; }
+  .selftrain { display: none; }
+}
+
 /* ---- Research themes ---------------------------------------------------- */
 .themes {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1.5rem;
+  gap: var(--gutter);
   margin: 1.5rem 0 0;
   padding: 0;
   list-style: none;
@@ -445,6 +442,7 @@ pre code { background: none; padding: 0; }
   display: grid;
   grid-template-columns: 5.5rem minmax(0, 1fr);
   gap: 1rem;
+  align-items: baseline;
   padding: 0.45rem 0;
 }
 .news time {
@@ -453,7 +451,6 @@ pre code { background: none; padding: 0; }
   font-size: 0.8rem;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
-  padding-top: 0.2rem;
 }
 .news a { text-decoration: underline; text-decoration-color: var(--accent-line); text-underline-offset: 0.18em; }
 .news-more summary {
@@ -472,19 +469,25 @@ pre code { background: none; padding: 0; }
 .pubs { display: grid; gap: 0; }
 .pub {
   display: grid;
-  grid-template-columns: 15rem minmax(0, 1fr);
-  gap: 1.5rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: var(--gutter);
+  row-gap: 0.6rem;
   padding: 1.25rem 0;
   border-top: 1px solid var(--rule);
   scroll-margin-top: calc(var(--nav-h) + 1rem);
 }
 .pub:first-child { padding-top: 0.25rem; border-top: 0; }
+/* Card: venue line on top (like the theme numbers), then teaser | title, authors, insight, links. */
+.pub__venue { grid-column: 1 / -1; align-self: baseline; }   /* the section label lines up with this */
+.pub__text { grid-column: 2 / -1; }
 .pub:target { background: var(--accent-soft); box-shadow: 0 0 0 0.75rem var(--accent-soft); border-radius: 2px; }
 
 .pub__media {
   position: relative;
   display: block;
+  grid-column: 1;
   align-self: start;
+  margin-top: 0.32rem;         /* top edge level with the title's cap height */
   aspect-ratio: 16 / 10;
   overflow: hidden;
   border: 1px solid var(--rule);
@@ -555,12 +558,13 @@ pre code { background: none; padding: 0; }
   text-transform: uppercase;
   letter-spacing: 0.05em;
 }
-.pub__title { margin-top: 0.2rem; font-size: 1.0625rem; line-height: 1.35; letter-spacing: -0.005em; }
+.pub__title { font-size: 1.0625rem; line-height: 1.35; letter-spacing: -0.005em; }
 .pub__title a { color: var(--heading); }
 .pub__title a:hover { color: var(--accent); text-decoration: none; }
 .pub__authors { margin-top: 0.3rem; color: var(--muted); font-size: 0.9rem; line-height: 1.5; }
 .pub__authors strong { color: var(--heading); font-weight: 600; }
 .pub__tagline { margin-top: 0.4rem; font-size: 0.9375rem; line-height: 1.5; }
+.pub__tagline, .pub__title, .news li > :last-child, .theme__desc, .lede { text-wrap: pretty; }   /* no one-word last lines */
 .pub__links { display: flex; flex-wrap: wrap; gap: 0.25rem 1.1rem; margin-top: 0.55rem; font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.01em; }
 /* Key figures in the one-liners: mono, tabular, accent. */
 .pub__tagline code {
@@ -578,6 +582,7 @@ pre code { background: none; padding: 0; }
 .pub:hover .pub__media { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
 .pub__title a::after {
   content: "\2197";
+  position: absolute;          /* takes no space, so it can never wrap onto a line of its own */
   display: inline-block;
   margin-left: 0.3em;
   color: var(--accent);
@@ -624,7 +629,7 @@ pre code { background: none; padding: 0; }
 .positions {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.1rem 2rem;
+  gap: 1.1rem var(--gutter);   /* halves of the same grid the thirds use */
   margin: 1.4rem 0 0;
 }
 .positions div { padding-top: 0.7rem; border-top: 1px solid var(--accent-line); }
@@ -728,10 +733,12 @@ pre code { background: none; padding: 0; }
 
 /* ---- Responsive --------------------------------------------------------- */
 @media (max-width: 900px) {
+  /* Themes stack into rows on the same tracks as news and pubs: name | description. */
   .themes { grid-template-columns: 1fr; gap: 1.1rem; }
-  .theme { display: grid; grid-template-columns: 2.25rem minmax(0, 1fr); column-gap: 0.75rem; }
-  .theme__num { grid-row: span 2; padding-top: 0.15rem; }
-  .theme__title { margin-top: 0; }
+  .theme { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--gutter); align-items: baseline; }
+  .theme__num { grid-column: 1 / -1; }
+  .theme__title { grid-column: 1; }
+  .theme__desc { grid-column: 2 / -1; margin-top: 0; }
 }
 
 @media (max-width: 760px) {
@@ -754,12 +761,17 @@ pre code { background: none; padding: 0; }
 
 @media (max-width: 560px) {
   .pub { grid-template-columns: 7.25rem minmax(0, 1fr); gap: 0.9rem; }
+  .pub__text { grid-column: auto; }
   /* Homepage on phones: a feed — full-width teaser above each entry. */
   .pubs--featured .pub { grid-template-columns: minmax(0, 1fr); gap: 0.85rem; padding: 1.5rem 0; }
   .pubs--featured .pub:first-child { padding-top: 0.25rem; }
   .pub__title { font-size: 1rem; }
   .pub__authors, .pub__tagline { font-size: 0.875rem; }
   .news li, .post-list li { grid-template-columns: 1fr; gap: 0; }
+  .theme { grid-template-columns: 2.25rem minmax(0, 1fr); column-gap: 0.75rem; align-items: start; }
+  .theme__num { grid-column: 1; grid-row: span 2; padding-top: 0.15rem; }
+  .theme__title { grid-column: 2; margin-top: 0; }
+  .theme__desc { grid-column: 2; margin-top: 0.35rem; }
   :root { --nav-h: 3.25rem; }
   .site-nav { gap: 0.85rem; }
   .site-nav a { font-size: 0.68rem; letter-spacing: 0.05em; }
