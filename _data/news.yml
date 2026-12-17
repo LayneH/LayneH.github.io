@@ -1,6 +1,8 @@
 # News items, newest first. `date` is a short label; `text` is Markdown
 # (inline links, emphasis). The homepage shows the most recent few and folds
 # the rest into an "Earlier news" disclosure.
+- date: "2026/12"
+  text: "[Functional Memory](https://openreview.net/forum?id=iuwZXznlaH) is accepted at ICLR 2027."
 - date: "2026/11"
   text: "[Interlaced Autoregressive Image Generation](https://openreview.net/forum?id=n9y2UqZt9w) is accepted at TMLR."
 - date: "2026/10"
